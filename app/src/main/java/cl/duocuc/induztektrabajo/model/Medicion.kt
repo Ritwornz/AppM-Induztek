@@ -1,6 +1,5 @@
 package cl.duocuc.induztektrabajo.model
 
-// Pruebas eléctricas del Paso 4 (datos ficticios, en memoria)
 enum class TipoPrueba(val etiqueta: String, val descripcion: String) {
     AISLAMIENTO("Resistencia de aislamiento (IP)", "Lecturas a 1 y 10 minutos, en MΩ"),
     TTR("Relación de transformación (TTR)", "Relación esperada y medida")

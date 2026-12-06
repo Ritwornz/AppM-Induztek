@@ -50,7 +50,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cl.duocuc.induztektrabajo.R
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.rememberCoroutineScope
 import cl.duocuc.induztektrabajo.viewmodel.LoginUiState
+import kotlinx.coroutines.launch
+
 
 @Composable
 fun LoginScreen(
@@ -66,12 +69,12 @@ fun LoginScreen(
 ) {
     var mostrarDialogoRecuperacion by remember { mutableStateOf(false) }
     var correoRecuperacion by remember { mutableStateOf("") }
-    var codigoGenerado by remember { mutableStateOf("") }
-    var codigoIngresado by remember { mutableStateOf("") }
+    var codigoRecuperacion by remember { mutableStateOf("") }
     var nuevaClaveRecuperacion by remember { mutableStateOf("") }
-    var confirmarClaveRecuperacion by remember { mutableStateOf("") }
     var pasoRecuperacion by remember { mutableStateOf(1) }
     var mensajeFeedback by remember { mutableStateOf<String?>(null) }
+    var cargandoRecuperacion by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
 
 
@@ -243,116 +246,61 @@ fun LoginScreen(
     if (mostrarDialogoRecuperacion) {
         AlertDialog(
             onDismissRequest = {
-                mostrarDialogoRecuperacion = false
-                pasoRecuperacion = 1
-                codigoIngresado = ""
-                nuevaClaveRecuperacion = ""
-                confirmarClaveRecuperacion = ""
-                mensajeFeedback = null
+                if (!cargandoRecuperacion) {
+                    mostrarDialogoRecuperacion = false
+                    pasoRecuperacion = 1
+                    mensajeFeedback = null
+                }
             },
             title = {
-                Text(
-                    when (pasoRecuperacion) {
-                        1 -> "Recuperar contraseña"
-                        2 -> "Verificación de seguridad"
-                        else -> "Nueva contraseña"
-                    }
-                )
+                Text(if (pasoRecuperacion == 1) "Recuperar contraseña" else "Restablecer contraseña")
             },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    when (pasoRecuperacion) {
-                        1 -> {
-                            Text(
-                                "Ingresa tu correo institucional registrado para validar tu identidad:",
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            OutlinedTextField(
-                                value = correoRecuperacion,
-                                onValueChange = {
-                                    correoRecuperacion = it
-                                    mensajeFeedback = null
-                                },
-                                label = { Text("Correo institucional") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(6.dp)
-                            )
-                        }
-                        2 -> {
-                            Text(
-                                "Hemos generado un código de seguridad para tu cuenta ($correoRecuperacion):",
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            Surface(
-                                color = MaterialTheme.colorScheme.primaryContainer,
-                                shape = RoundedCornerShape(8.dp),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(12.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally
-                                ) {
-                                    Text(
-                                        text = "Código de seguridad OTP:",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                                    )
-                                    Text(
-                                        text = codigoGenerado,
-                                        style = MaterialTheme.typography.headlineMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                    Text(
-                                        text = "Simulador corporativo Induztek",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
-                                    )
-                                }
-                            }
-                            OutlinedTextField(
-                                value = codigoIngresado,
-                                onValueChange = {
-                                    if (it.length <= 6) codigoIngresado = it
-                                    mensajeFeedback = null
-                                },
-                                label = { Text("Ingresa los 6 dígitos") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(6.dp)
-                            )
-                        }
-                        3 -> {
-                            Text(
-                                "Identidad verificada exitosamente. Ingresa tu nueva contraseña para $correoRecuperacion:",
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            OutlinedTextField(
-                                value = nuevaClaveRecuperacion,
-                                onValueChange = { nuevaClaveRecuperacion = it },
-                                label = { Text("Nueva contraseña") },
-                                singleLine = true,
-                                visualTransformation = PasswordVisualTransformation(),
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(6.dp)
-                            )
-                            OutlinedTextField(
-                                value = confirmarClaveRecuperacion,
-                                onValueChange = { confirmarClaveRecuperacion = it },
-                                label = { Text("Confirmar nueva contraseña") },
-                                singleLine = true,
-                                visualTransformation = PasswordVisualTransformation(),
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(6.dp)
-                            )
-                        }
+                    if (pasoRecuperacion == 1) {
+                        Text(
+                            "Ingresa tu correo para recibir un código de seguridad:",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        OutlinedTextField(
+                            value = correoRecuperacion,
+                            onValueChange = {
+                                correoRecuperacion = it
+                                mensajeFeedback = null
+                            },
+                            label = { Text("Correo electrónico") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(6.dp)
+                        )
+                    } else {
+                        Text(
+                            "Ingresa el código de 6 dígitos que llegó a tu Gmail y tu nueva clave:",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        OutlinedTextField(
+                            value = codigoRecuperacion,
+                            onValueChange = { codigoRecuperacion = it },
+                            label = { Text("Código de 6 dígitos") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(6.dp)
+                        )
+                        OutlinedTextField(
+                            value = nuevaClaveRecuperacion,
+                            onValueChange = { nuevaClaveRecuperacion = it },
+                            label = { Text("Nueva contraseña (mínimo 6 caracteres)") },
+                            singleLine = true,
+                            visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(6.dp)
+                        )
                     }
 
                     if (mensajeFeedback != null) {
                         Text(
                             text = mensajeFeedback!!,
-                            color = if (mensajeFeedback!!.startsWith("Error") || mensajeFeedback!!.startsWith("No existe")) {
+                            color = if (mensajeFeedback!!.startsWith("Error") || mensajeFeedback!!.contains("incorrecto", ignoreCase = true)) {
                                 MaterialTheme.colorScheme.error
                             } else {
                                 MaterialTheme.colorScheme.primary
@@ -360,68 +308,98 @@ fun LoginScreen(
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
+
+                    if (cargandoRecuperacion) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp).align(Alignment.CenterHorizontally),
+                            strokeWidth = 2.dp
+                        )
+                    }
                 }
             },
             confirmButton = {
                 Button(
+                    enabled = !cargandoRecuperacion,
                     onClick = {
-                        when (pasoRecuperacion) {
-                            1 -> {
-                                if (correoRecuperacion.isBlank() || !correoRecuperacion.contains("@")) {
-                                    mensajeFeedback = "Error: Ingrese un correo electrónico válido."
-                                } else {
-                                    val randomOtp = (100000..999999).random().toString()
-                                    codigoGenerado = randomOtp
-                                    codigoIngresado = ""
-                                    mensajeFeedback = null
-                                    pasoRecuperacion = 2
-                                }
+                        if (pasoRecuperacion == 1) {
+                            if (correoRecuperacion.isBlank() || !correoRecuperacion.contains("@")) {
+                                mensajeFeedback = "Error: Ingrese un correo válido."
+                                return@Button
                             }
-                            2 -> {
-                                if (codigoIngresado.trim() != codigoGenerado) {
-                                    mensajeFeedback = "Error: Código de seguridad incorrecto."
-                                } else {
-                                    mensajeFeedback = null
-                                    pasoRecuperacion = 3
-                                }
-                            }
-                            3 -> {
-                                if (nuevaClaveRecuperacion.length < 6) {
-                                    mensajeFeedback = "Error: La contraseña debe tener al menos 6 caracteres."
-                                } else if (nuevaClaveRecuperacion != confirmarClaveRecuperacion) {
-                                    mensajeFeedback = "Error: Las contraseñas no coinciden."
-                                } else {
-                                    onConfirmarRecuperacion(correoRecuperacion, nuevaClaveRecuperacion) { exito, error ->
-                                        if (exito) {
-                                            mostrarDialogoRecuperacion = false
-                                            pasoRecuperacion = 1
-                                            codigoIngresado = ""
-                                            nuevaClaveRecuperacion = ""
-                                            confirmarClaveRecuperacion = ""
-                                        } else {
-                                            mensajeFeedback = error ?: "Error al actualizar contraseña"
-                                        }
+                            cargandoRecuperacion = true
+                            mensajeFeedback = null
+
+                            // 1. Solicitar código al backend (envía correo por Gmail)
+                            scope.launch {
+                                try {
+                                    val resp = cl.duocuc.induztektrabajo.data.remote.InduztekBackendClient.servicio
+                                        .solicitarRecuperacion(
+                                            cl.duocuc.induztektrabajo.data.remote.SolicitarRecuperacionRequest(correoRecuperacion.trim())
+                                        )
+                                    cargandoRecuperacion = false
+                                    if (resp.isSuccessful) {
+                                        mensajeFeedback = "Código enviado a $correoRecuperacion. Revisa tu Gmail."
+                                        pasoRecuperacion = 2
+                                    } else {
+                                        mensajeFeedback = "Error: No se encontró el correo (${resp.code()})."
                                     }
+                                } catch (e: Exception) {
+                                    cargandoRecuperacion = false
+                                    mensajeFeedback = "Error de conexión con el servidor."
+                                }
+                            }
+                        } else {
+                            if (codigoRecuperacion.length != 6) {
+                                mensajeFeedback = "Error: El código debe tener 6 dígitos."
+                                return@Button
+                            }
+                            if (nuevaClaveRecuperacion.length < 6) {
+                                mensajeFeedback = "Error: La clave debe tener al menos 6 caracteres."
+                                return@Button
+                            }
+                            cargandoRecuperacion = true
+                            mensajeFeedback = null
+
+                            // 2. Confirmar código y actualizar contraseña en backend y Room
+                            scope.launch {
+                                try {
+                                    val resp = cl.duocuc.induztektrabajo.data.remote.InduztekBackendClient.servicio
+                                        .confirmarRecuperacion(
+                                            cl.duocuc.induztektrabajo.data.remote.ConfirmarRecuperacionRequest(
+                                                email = correoRecuperacion.trim(),
+                                                codigo = codigoRecuperacion.trim(),
+                                                nuevaPassword = nuevaClaveRecuperacion
+                                            )
+                                        )
+                                    cargandoRecuperacion = false
+                                    if (resp.isSuccessful) {
+                                        // Actualiza también en Room local de la app
+                                        onConfirmarRecuperacion(correoRecuperacion.trim(), nuevaClaveRecuperacion) { _, _ -> }
+                                        mostrarDialogoRecuperacion = false
+                                        pasoRecuperacion = 1
+                                        correoRecuperacion = ""
+                                        codigoRecuperacion = ""
+                                        nuevaClaveRecuperacion = ""
+                                    } else {
+                                        mensajeFeedback = "Código incorrecto o expirado (${resp.code()})."
+                                    }
+                                } catch (e: Exception) {
+                                    cargandoRecuperacion = false
+                                    mensajeFeedback = "Error de conexión con el servidor."
                                 }
                             }
                         }
                     }
                 ) {
-                    Text(
-                        when (pasoRecuperacion) {
-                            1 -> "Enviar código"
-                            2 -> "Verificar código"
-                            else -> "Restablecer"
-                        }
-                    )
+                    Text(if (pasoRecuperacion == 1) "Enviar código" else "Cambiar contraseña")
                 }
             },
             dismissButton = {
                 TextButton(
+                    enabled = !cargandoRecuperacion,
                     onClick = {
                         mostrarDialogoRecuperacion = false
                         pasoRecuperacion = 1
-                        codigoIngresado = ""
                         mensajeFeedback = null
                     }
                 ) {

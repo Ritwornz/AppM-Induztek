@@ -297,6 +297,7 @@ fun InduztekApp() {
                 }
 
                 PerfilScreen(
+                    idUsuario = (usuarioActual?.id ?: 1).toLong(),
                     nombreUsuario = nombre,
                     correoUsuario = usuarioActual?.correo ?: "carlos.sanchez@induztek.cl",
                     rolUsuario = when (usuarioActual?.rol) {

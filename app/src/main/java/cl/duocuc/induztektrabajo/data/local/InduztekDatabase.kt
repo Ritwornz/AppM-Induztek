@@ -63,6 +63,12 @@ abstract class InduztekDatabase : RoomDatabase() {
 
                 val usuarios = listOf(
                     UsuarioEntity(
+                        correo = "angelgaldamesavello@gmail.com",
+                        passwordHash = hashComun,
+                        nombreCompleto = "Ángel Galdames",
+                        rol = "ADMINISTRADOR"
+                    ),
+                    UsuarioEntity(
                         correo = "carlos.sanchez@induztek.cl",
                         passwordHash = hashComun,
                         nombreCompleto = "Carlos Sánchez",

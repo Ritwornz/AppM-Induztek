@@ -43,12 +43,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import java.io.File
-import java.io.FileOutputStream
+
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.toRequestBody
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PerfilScreen(
+    idUsuario: Long = 1L,
     nombreUsuario: String = "Carlos Sánchez",
     correoUsuario: String = "carlos.sanchez@induztek.cl",
     rolUsuario: String = "Técnico de terreno",
@@ -59,6 +66,8 @@ fun PerfilScreen(
     onCambiarPassword: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
     var mostrarDialogoOrigen by remember { mutableStateOf(false) }
     var mostrarDialogoNombre by remember { mutableStateOf(false) }
     var mostrarDialogoPassword by remember { mutableStateOf(false) }
@@ -68,36 +77,48 @@ fun PerfilScreen(
     var campoNuevaClave by remember { mutableStateOf("") }
     var campoConfirmarClave by remember { mutableStateOf("") }
 
-    val archivoFoto = remember(correoUsuario) {
-        val nombreArchivo = "foto_perfil_" + correoUsuario.replace("@", "_").replace(".", "_") + ".jpg"
-        File(context.filesDir, nombreArchivo)
-    }
+    var fotoBitmap by remember { mutableStateOf<Bitmap?>(null) }
+    var subiendoFoto by remember { mutableStateOf(false) }
 
-    var fotoBitmap by remember(correoUsuario) {
-        mutableStateOf(
-            if (archivoFoto.exists()) {
-                BitmapFactory.decodeFile(archivoFoto.absolutePath)
-            } else null
-        )
-    }
+    fun subirFotoAlServidor(bitmap: Bitmap) {
+        fotoBitmap = bitmap
+        subiendoFoto = true
+        scope.launch(Dispatchers.IO) {
+            try {
+                val bos = java.io.ByteArrayOutputStream()
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 85, bos)
+                val bytes = bos.toByteArray()
 
-    fun guardarBitmapEnDisco(bitmap: Bitmap) {
-        try {
-            FileOutputStream(archivoFoto).use { output ->
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 90, output)
+                val requestBody = bytes.toRequestBody("image/jpeg".toMediaTypeOrNull())
+
+                val parte = MultipartBody.Part.createFormData("archivo", "perfil_${idUsuario}.jpg", requestBody)
+
+                val resp = cl.duocuc.induztektrabajo.data.remote.InduztekBackendClient.servicio
+                    .subirFotoPerfil(idUsuario, parte)
+
+                withContext(Dispatchers.Main) {
+                    subiendoFoto = false
+                    if (resp.isSuccessful) {
+                        Toast.makeText(context, "Foto subida al servidor", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(context, "Error al subir foto (${resp.code()})", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    subiendoFoto = false
+                    Toast.makeText(context, "Servidor no disponible", Toast.LENGTH_SHORT).show()
+                }
             }
-            fotoBitmap = bitmap
-            Toast.makeText(context, "Foto de perfil actualizada", Toast.LENGTH_SHORT).show()
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Toast.makeText(context, "Error al guardar foto", Toast.LENGTH_SHORT).show()
         }
     }
 
     val lanzadorCamara = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicturePreview()
     ) { bitmap ->
-        if (bitmap != null) guardarBitmapEnDisco(bitmap)
+        if (bitmap != null) {
+            subirFotoAlServidor(bitmap)
+        }
     }
 
     val lanzadorPermisoCamara = rememberLauncherForActivityResult(
@@ -131,12 +152,13 @@ fun PerfilScreen(
                     @Suppress("DEPRECATION")
                     MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
                 }
-                guardarBitmapEnDisco(bitmapGaleria)
+                subirFotoAlServidor(bitmapGaleria)
             } catch (e: Exception) {
                 e.printStackTrace()
             }
         }
     }
+
 
     Scaffold(
         topBar = {

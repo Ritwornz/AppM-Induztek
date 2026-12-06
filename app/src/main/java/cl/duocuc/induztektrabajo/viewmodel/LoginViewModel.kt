@@ -106,4 +106,55 @@ class LoginViewModel(
             Result.failure(Exception("Error al actualizar la contraseña: ${e.message}"))
         }
     }
+
+    fun solicitarCodigoGmail(
+        email: String,
+        onResultado: (Boolean, String) -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                val resp = cl.duocuc.induztektrabajo.data.remote.InduztekBackendClient.servicio
+                    .solicitarRecuperacion(cl.duocuc.induztektrabajo.data.remote.SolicitarRecuperacionRequest(email.trim()))
+
+                if (resp.isSuccessful) {
+                    onResultado(true, "Código enviado a $email. Revisa tu bandeja de entrada.")
+                } else {
+                    onResultado(false, "No se encontró el correo o hubo un error (${resp.code()}).")
+                }
+            } catch (e: Exception) {
+                onResultado(false, "Error de conexión con el servidor: ${e.localizedMessage}")
+            }
+        }
+    }
+
+    fun confirmarCodigoYNuevaClave(
+        email: String,
+        codigo: String,
+        nuevaClave: String,
+        onResultado: (Boolean, String) -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                val resp = cl.duocuc.induztektrabajo.data.remote.InduztekBackendClient.servicio
+                    .confirmarRecuperacion(
+                        cl.duocuc.induztektrabajo.data.remote.ConfirmarRecuperacionRequest(
+                            email = email.trim(),
+                            codigo = codigo.trim(),
+                            nuevaPassword = nuevaClave
+                        )
+                    )
+
+                if (resp.isSuccessful) {
+                    val nuevoHash = cl.duocuc.induztektrabajo.data.security.PasswordHasher.hashPassword(nuevaClave)
+                    usuarioDao.actualizarPasswordPorCorreo(email.trim(), nuevoHash)
+                    onResultado(true, "¡Contraseña actualizada con éxito! Ya puedes ingresar.")
+                } else {
+                    onResultado(false, "Código incorrecto o expirado (${resp.code()}).")
+                }
+            } catch (e: Exception) {
+                onResultado(false, "Error de conexión: ${e.localizedMessage}")
+            }
+        }
+    }
+
 }

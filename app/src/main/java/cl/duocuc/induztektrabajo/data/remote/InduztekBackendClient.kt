@@ -1,6 +1,6 @@
 package cl.duocuc.induztektrabajo.data.remote
 
-import android.content.Context
+import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Response
@@ -8,9 +8,21 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Multipart
 import retrofit2.http.POST
+import retrofit2.http.Part
 import retrofit2.http.Path
 import java.util.concurrent.TimeUnit
+
+data class SolicitarRecuperacionRequest(
+    val email: String
+)
+
+data class ConfirmarRecuperacionRequest(
+    val email: String,
+    val codigo: String,
+    val nuevaPassword: String
+)
 
 interface InduztekBackendApiService {
 
@@ -40,16 +52,26 @@ interface InduztekBackendApiService {
         @Body medicion: MedicionRemotaDto
     ): Response<MedicionRemotaDto>
 
+    @POST("api/usuarios/recuperar-clave/solicitar")
+    suspend fun solicitarRecuperacion(
+        @Body request: SolicitarRecuperacionRequest
+    ): Response<Unit>
+
+    @POST("api/usuarios/recuperar-clave/confirmar")
+    suspend fun confirmarRecuperacion(
+        @Body request: ConfirmarRecuperacionRequest
+    ): Response<Unit>
+
+    @Multipart
+    @POST("api/usuarios/{id}/foto")
+    suspend fun subirFotoPerfil(
+        @Path("id") id: Long,
+        @Part foto: MultipartBody.Part
+    ): Response<UsuarioRemotoDto>
 }
 
 object InduztekBackendClient {
-
-    private const val PREFS_NAME = "induztek_backend_config"
-    private const val KEY_IP = "backend_ip_host"
-    private const val IP_DEFECTO = "localhost"
-
-    private var ipActual: String = IP_DEFECTO
-    private var servicioActual: InduztekBackendApiService? = null
+    private const val BASE_URL = "http://10.210.60.153:8081/"
 
     private val logging = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
@@ -61,45 +83,12 @@ object InduztekBackendClient {
         .readTimeout(10, TimeUnit.SECONDS)
         .build()
 
-    fun obtenerIp(context: Context): String {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        ipActual = prefs.getString(KEY_IP, IP_DEFECTO) ?: IP_DEFECTO
-        return ipActual
-    }
-
-    /**
-     * Guarda la nueva IP ingresada y reconstruye el cliente Retrofit de inmediato.
-     */
-    fun actualizarIp(context: Context, nuevaIp: String) {
-        val ipLimpia = nuevaIp.trim()
-            .removePrefix("http://")
-            .removePrefix("https://")
-            .substringBefore(":")
-            .removeSuffix("/")
-
-        ipActual = if (ipLimpia.isBlank()) IP_DEFECTO else ipLimpia
-
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putString(KEY_IP, ipActual).apply()
-
-        reconstruirServicio()
-    }
-
-    private fun reconstruirServicio() {
-        val baseUrl = "http://$ipActual:8081/"
-        servicioActual = Retrofit.Builder()
-            .baseUrl(baseUrl)
+    val servicio: InduztekBackendApiService by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(InduztekBackendApiService::class.java)
     }
-
-    val servicio: InduztekBackendApiService
-        get() {
-            if (servicioActual == null) {
-                reconstruirServicio()
-            }
-            return servicioActual!!
-        }
 }

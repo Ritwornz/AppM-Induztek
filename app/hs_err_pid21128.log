@@ -1,0 +1,280 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 264241152 bytes. Error detail: G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3785), pid=21128, tid=10104
+#
+# JRE version:  (25.0.4.1) (build )
+# Java VM: OpenJDK 64-Bit Server VM (25.0.4.1+-16960414-b635.79, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Djava.awt.headless=true -Djava.library.path=C:\Program Files\Android\Android Studio\jbr\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\app\SSDD\product\21c\dbhomeXE\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\dotnet\;C:\Program Files\MATLAB\R2025b\runtime\win64;C:\Program Files\MATLAB\R2025b\bin;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Azure Data Studio\bin;C:\Users\SSDD\AppData\Local\Microsoft\WindowsApps;C:\Users\SSDD\AppData\Local\GitHubDesktop\bin;C:\Program Files\Azure Data Studio\bin;.;C:\Users\SSDD\Downloads\InduztekTrabajo\app\src\testDebug\jniLibs;C:\Users\SSDD\Downloads\InduztekTrabajo\app\src\test\jniLibs -Dorg.gradle.internal.worker.tmpdir=C:\Users\SSDD\Downloads\InduztekTrabajo\app\build\tmp\testDebugUnitTest\work --add-opens=java.base/java.io=ALL-UNNAMED -Xmx512m -Dfile.encoding=UTF-8 -Duser.country=CL -Duser.language=es -Duser.variant -ea -agentpath:C:\Program Files\Palo Alto Networks\Traps\cyjagent.dll worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Test Executor 1'
+
+Host: 12th Gen Intel(R) Core(TM) i5-12500, 12 cores, 15G,  Windows 11 , 64 bit Build 26100 (10.0.26100.8115)
+Time: Sat Dec  5 12:45:53 2026 Hora verano Sudamérica Pacífico elapsed time: 1.264528 seconds (0d 0h 0m 1s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000001ba8dec9170):  JavaThread "Unknown thread" [_thread_in_vm, id=10104, stack(0x0000000c66600000,0x0000000c66700000) (1024K)]
+
+Stack: [0x0000000c66600000,0x0000000c66700000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x7c1979]  (no source info available)
+V  [jvm.dll+0x78b76d]  (no source info available)
+V  [jvm.dll+0xa143bf]  (no source info available)
+V  [jvm.dll+0xa16a44]  (no source info available)
+V  [jvm.dll+0xa17143]  (no source info available)
+V  [jvm.dll+0x30aae6]  (no source info available)
+V  [jvm.dll+0x7bda55]  (no source info available)
+V  [jvm.dll+0x7b0497]  (no source info available)
+V  [jvm.dll+0x3ff6db]  (no source info available)
+V  [jvm.dll+0x407896]  (no source info available)
+V  [jvm.dll+0x3f3d46]  (no source info available)
+V  [jvm.dll+0x3f4028]  (no source info available)
+V  [jvm.dll+0x3c92b2]  (no source info available)
+V  [jvm.dll+0x3ca0ce]  (no source info available)
+V  [jvm.dll+0x9d793f]  (no source info available)
+V  [jvm.dll+0x465c52]  (no source info available)
+V  [jvm.dll+0x9bb742]  (no source info available)
+V  [jvm.dll+0x508a7e]  (no source info available)
+V  [jvm.dll+0x50a301]  (no source info available)
+C  [cyvrtrap.dll+0x27110]  (no source info available)
+C  [jli.dll+0x5401]  (no source info available)
+C  [ucrtbase.dll+0x37b0]  (no source info available)
+C  [KERNEL32.DLL+0x2e8d7]  (no source info available)
+C  [ntdll.dll+0x8c3fc]  (no source info available)
+
+Lock stack of current Java thread (top to bottom):
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ff99f0d8c48, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x000001ba8defd340 WorkerThread "GC Thread#0"                     [id=10428, stack(0x0000000c66700000,0x0000000c66800000) (1024K)]
+  0x000001ba8df04c20 ConcurrentGCThread "G1 Main Marker"            [id=18840, stack(0x0000000c66800000,0x0000000c66900000) (1024K)]
+  0x000001ba8df07750 WorkerThread "G1 Conc#0"                       [id=5232, stack(0x0000000c66900000,0x0000000c66a00000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ff99e74e85a]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ff99f15eb90] Heap_lock - owner thread: 0x000001ba8dec9170
+
+Heap address: 0x00000000e0000000, size: 512 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+UseCompressedClassPointers 1, UseCompactObjectHeaders 0
+Narrow klass pointer bits 32, Max shift 3
+Narrow klass base: 0xffffffffffffffff, Narrow klass shift: -1
+Encoding Range: [0xffffffffffffffff - 0x000000007fffffff), (2147483648 bytes)
+Klass Range:    [0x0000000000000000 - 0x0000000000000000), (0 bytes)
+Klass ID Range:  [4294967295 - 0) (1)
+No protection zone.
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 10 size 36 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+
+Heap:
+ garbage-first heap   total reserved 524288K, committed 0K, used 0K [0x00000000e0000000, 0x0000000100000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+
+Card table byte_map: [0x000001baa0c20000,0x000001baa0d20000] _byte_map_base: 0x000001baa0520000
+
+Marking Bits: (CMBitMap*) 0x000001ba8defdad0
+ Bits: [0x000001baa0d20000, 0x000001baa1520000)
+
+GC Heap Usage History (0 events):
+No events
+
+Metaspace Usage History (0 events):
+No events
+
+Dll operation events (2 events):
+Event: 0.017 Attempting to load shared library C:\Program Files\Android\Android Studio\jbr\bin\java.dll
+Event: 0.023 Loaded shared library C:\Program Files\Android\Android Studio\jbr\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff73abe0000 - 0x00007ff73abea000 	C:\Program Files\Android\Android Studio\jbr\bin\java.exe
+0x00007ffa56f20000 - 0x00007ffa57187000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007ffa56c40000 - 0x00007ffa56d09000 	C:\Windows\System32\KERNEL32.DLL
+0x00007ffa56840000 - 0x00007ffa56c34000 	C:\Windows\System32\KERNELBASE.dll
+0x000000007af50000 - 0x000000007af8e000 	C:\Windows\System32\cyinjct.dll
+0x00007ffa507c0000 - 0x00007ffa507e4000 	C:\Windows\System32\cyvera.dll
+0x00007ffa1c220000 - 0x00007ffa1c236000 	C:\Program Files\Android\Android Studio\jbr\bin\jli.dll
+0x000001ba8b700000 - 0x000001ba8b8c5000 	C:\Windows\System32\USER32.dll
+0x00007ffa54640000 - 0x00007ffa54667000 	C:\Windows\System32\win32u.dll
+0x00007ffa55750000 - 0x00007ffa5577b000 	C:\Windows\System32\GDI32.dll
+0x00007ffa53a70000 - 0x00007ffa53b9a000 	C:\Windows\System32\gdi32full.dll
+0x00007ffa53850000 - 0x00007ffa538f3000 	C:\Windows\System32\msvcp_win.dll
+0x000001ba8b8d0000 - 0x000001ba8ba1b000 	C:\Windows\System32\ucrtbase.dll
+0x00007ffa38ce0000 - 0x00007ffa38cfb000 	C:\Program Files\Android\Android Studio\jbr\bin\VCRUNTIME140.dll
+0x00007ffa34fc0000 - 0x00007ffa35253000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8115_none_3e075c82e3354f9c\COMCTL32.dll
+0x00007ffa54690000 - 0x00007ffa54739000 	C:\Windows\System32\msvcrt.dll
+0x00007ffa38f50000 - 0x00007ffa390c7000 	C:\Windows\System32\cyvrtrap.dll
+0x00007ffa560f0000 - 0x00007ffa56122000 	C:\Windows\System32\IMM32.DLL
+0x00007ffa4f5a0000 - 0x00007ffa4f5ac000 	C:\Program Files\Android\Android Studio\jbr\bin\vcruntime140_1.dll
+0x00007ffa1c2d0000 - 0x00007ffa1c35d000 	C:\Program Files\Android\Android Studio\jbr\bin\msvcp140.dll
+0x00007ff99e370000 - 0x00007ff99f256000 	C:\Program Files\Android\Android Studio\jbr\bin\server\jvm.dll
+0x00007ffa56130000 - 0x00007ffa561e6000 	C:\Windows\System32\ADVAPI32.dll
+0x00007ffa54740000 - 0x00007ffa547e7000 	C:\Windows\System32\sechost.dll
+0x00007ffa56720000 - 0x00007ffa56838000 	C:\Windows\System32\RPCRT4.dll
+0x00007ffa563d0000 - 0x00007ffa56450000 	C:\Windows\System32\WS2_32.dll
+0x00007ffa53410000 - 0x00007ffa5346e000 	C:\Windows\SYSTEM32\POWRPROF.dll
+0x00007ffa4a450000 - 0x00007ffa4a486000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007ffa36040000 - 0x00007ffa3604b000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007ffa533f0000 - 0x00007ffa53404000 	C:\Windows\SYSTEM32\UMPDC.dll
+0x00007ffa52300000 - 0x00007ffa5231b000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x00007ffa4d550000 - 0x00007ffa4d55a000 	C:\Program Files\Android\Android Studio\jbr\bin\jimage.dll
+0x00007ffa51360000 - 0x00007ffa515a2000 	C:\Windows\SYSTEM32\DBGHELP.DLL
+0x00007ffa549e0000 - 0x00007ffa54d62000 	C:\Windows\System32\combase.dll
+0x00007ffa54900000 - 0x00007ffa549d7000 	C:\Windows\System32\OLEAUT32.dll
+0x00007ffa12a30000 - 0x00007ffa12a6b000 	C:\Windows\SYSTEM32\dbgcore.DLL
+0x00007ffa54590000 - 0x00007ffa54635000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007ffa40150000 - 0x00007ffa401b3000 	C:\Program Files\Palo Alto Networks\Traps\cyjagent.dll
+0x00007ffa38cc0000 - 0x00007ffa38cde000 	C:\Program Files\Android\Android Studio\jbr\bin\java.dll
+0x00007ffa55f50000 - 0x00007ffa560e7000 	C:\Windows\System32\ole32.dll
+0x00007ffa54fd0000 - 0x00007ffa55736000 	C:\Windows\System32\SHELL32.dll
+0x00007ffa53900000 - 0x00007ffa53a6a000 	C:\Windows\System32\wintypes.dll
+
+JVMTI agents:
+C:\Program Files\Palo Alto Networks\Traps\cyjagent.dll path:none, loaded, not initialized, options:none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Android\Android Studio\jbr\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8115_none_3e075c82e3354f9c;C:\Program Files\Android\Android Studio\jbr\bin\server;C:\Program Files\Palo Alto Networks\Traps
+
+VM Arguments:
+jvm_args: -Djava.awt.headless=true -Djava.library.path=C:\Program Files\Android\Android Studio\jbr\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\app\SSDD\product\21c\dbhomeXE\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\dotnet\;C:\Program Files\MATLAB\R2025b\runtime\win64;C:\Program Files\MATLAB\R2025b\bin;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Azure Data Studio\bin;C:\Users\SSDD\AppData\Local\Microsoft\WindowsApps;C:\Users\SSDD\AppData\Local\GitHubDesktop\bin;C:\Program Files\Azure Data Studio\bin;.;C:\Users\SSDD\Downloads\InduztekTrabajo\app\src\testDebug\jniLibs;C:\Users\SSDD\Downloads\InduztekTrabajo\app\src\test\jniLibs -Dorg.gradle.internal.worker.tmpdir=C:\Users\SSDD\Downloads\InduztekTrabajo\app\build\tmp\testDebugUnitTest\work --add-opens=java.base/java.io=ALL-UNNAMED -Xmx512m -Dfile.encoding=UTF-8 -Duser.country=CL -Duser.language=es -Duser.variant -ea -agentpath:C:\Program Files\Palo Alto Networks\Traps\cyjagent.dll 
+java_command: worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Test Executor 1'
+java_class_path (initial): C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\workerMain\\gradle-worker.jar;C:\\Users\\SSDD\\Downloads\\InduztekTrabajo\\app\\build\\intermediates\\built_in_kotlinc\\debugUnitTest\\compileDebugUnitTestKotlin\\classes;C:\\Users\\SSDD\\Downloads\\InduztekTrabajo\\app\\build\\intermediates\\java_res\\debugUnitTest\\processDebugUnitTestJavaRes\\out;C:\\Users\\SSDD\\Downloads\\InduztekTrabajo\\app\\build\\intermediates\\runtime_app_classes_jar\\debug\\bundleDebugClassesToRuntimeJar\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\junit\\junit\\4.13.2\\8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12\\junit-4.13.2.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\androidx.room\\room-common-jvm\\2.7.2\\46a9845444d0b849131baeb85bfe4051828261ad\\room-common-jvm-2.7.2.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1bed3639658d600a76e5094da4a92554\\transformed\\room-runtime-release-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\e77287b1f4b8cf9e15a5819f3ac812a4\\transformed\\room-ktx-2.7.2-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\ef8270e5147258d0b44de2ae0fec35fd\\transformed\\play-services-location-21.3.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\cf8b87cdf5d8fce3734adb1c0b4063da\\transformed\\navigation-runtime-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\e78a9e38c3acd420a7413c8b8b51bec7\\transformed\\navigation-common-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\7c61c2b6f36c5415a145992646f0f7cc\\transformed\\navigation-compose-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\b3926339d55a91391177469a186f9db9\\transformed\\play-services-base-18.5.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\7307d9b982f8860654986fc60149902f\\transformed\\play-services-tasks-18.2.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\f6d5cf34b29926a56f373735a91b18da\\transformed\\play-services-basement-18.4.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\522c7b4296732e23669d4fb95e02c9e1\\transformed\\fragment-1.1.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\fb61b9b8672c54504550c0ff6b39f74e\\transformed\\activity-ktx-1.13.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\ae4d63745a678e15314fe243ecfc08b2\\transformed\\material-ripple-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\2bd75cf09e8169c3a98fe373296186d4\\transformed\\foundation-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\b1cea9abcd0ab78b2ec6a24b83b504f1\\transformed\\foundation-layout-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\b7628056c7b10e657c9b6f60ffb24bbd\\transformed\\animation-core-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\d5b0fc923330fcb4b5d85bf1e94ac011\\transformed\\animation-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\4fbe52da0703a5cc28789bcd3eb89b26\\transformed\\ui-tooling-data-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1f8d5654abb6305ed6b46af9868c280c\\transformed\\ui-tooling-preview-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\c75e6dd160b7590f48de5920ac0049fc\\transformed\\ui-util-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\fd349934c3f5257e7936e2a68e6ec384\\transformed\\ui-unit-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\0ea29df729273267d479850eabced70d\\transformed\\ui-text-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\35204a40f50bd9fc954d1477a4eb4893\\transformed\\ui-graphics-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\e207888b8e1d5eff459f32af70dea919\\transformed\\ui-geometry-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\81b98935dd3a4fa403c6a8e577a45ced\\transformed\\ui-test-manifest-1.11.2-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\35377cac4cd06ebc66e12d78dae51392\\transformed\\activity-1.13.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1d7eeed0e1552c1fdbccf39805def21c\\transformed\\activity-compose-1.13.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\950c75608e2c7e202bfabe1b4da47c15\\transformed\\navigationevent-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\158f3dc51b6370e93dc390c89d17db82\\transformed\\navigationevent-compose-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\c4fda6c0e190fd59a2ee1c0b7543954a\\transformed\\material-icons-extended-release-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\88d579f08030b7081b32092f61c63a86\\transformed\\material-icons-core-release-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\bc0a3c18bf9e40fb68112223ee90e1c6\\transformed\\transition-1.6.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\89b62a26a64f02574534fc94859972fe\\transformed\\dynamicanimation-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\7b63e3a2b2c392f484f6ac100b9ce2e3\\transformed\\legacy-support-core-utils-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\562974d91bde912c0f51ee6f5d46f7a3\\transformed\\loader-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\e1a754863dd028cb4fcd9572a4e337ed\\transformed\\emoji2-1.4.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\a07c08437c00675157f7239e91f67275\\transformed\\lifecycle-process-2.11.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\f61ee29a464bad3ba010f25870b10b91\\transformed\\lifecycle-viewmodel-compose-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\cd376a8b1f0033327b4af4c69ab9c66f\\transformed\\lifecycle-runtime-ktx-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\cbca8bb26a0c315354d7804794edbedf\\transformed\\lifecycle-viewmodel-ktx-2.11.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\33f1326c0d65c4c1aa1c6a4b07e18ddb\\transformed\\lifecycle-livedata-core-ktx-2.11.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\2e9cd0c5161695a1f99053c4a486fa85\\transformed\\lifecycle-livedata-core-2.11.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\0f49b04d7250c6b87de19170f39b8b1e\\transformed\\lifecycle-livedata-2.11.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\androidx.lifecycle\\lifecycle-common-java8\\2.11.0\\9d9c098b5dc3bbcdce8ec4495991b9b0ee25606e\\lifecycle-common-java8-2.11.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\303332c580a841742b96f6d9891f4181\\transformed\\lifecycle-viewmodel-2.11.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\ed8d2cbc2a0bf25b60f2910a2abf18d0\\transformed\\lifecycle-viewmodel-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\dafd3c7a338065e2d58ab98f9ab64f77\\transformed\\lifecycle-runtime-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\67be0efb6db09ab091f03194ff1d4cff\\transformed\\lifecycle-viewmodel-savedstate-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\6e01017a0f9e102b4491c04d67f291dc\\transformed\\runtime-retain-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1bc4f7dac815bc2718c24f4b7df051c2\\transformed\\runtime-annotation-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\0b2c30650d915694981b4300d6365b1a\\transformed\\runtime-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\ab5f6124aa6a5894842c5008e93305df\\transformed\\runtime-saveable-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\8d76641f68fa623b932706200c0f9e2c\\transformed\\savedstate-compose-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\4256ea8376e24ea5f6a4b57e82170c36\\transformed\\savedstate-ktx-1.5.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\6d303012c6f6a55f7cd86841d4f38508\\transformed\\savedstate-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\a1d1e944ff4df028f999dc40d8a95765\\transformed\\customview-poolingcontainer-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\cd30423d56c19b4072875836307ca35c\\transformed\\core-ktx-1.18.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\67d2262b6a993e4ba782c6f86ad4af8c\\transformed\\viewpager-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\ce1e6d0fb490a0313291f106c2a8796e\\transformed\\customview-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\2101066ef6822dfb6673b3fdb18039da\\transformed\\autofill-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\7d01a4fc238cb7143b263b63b9bbba21\\transformed\\window-core-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\f70ec98813cfce9ff0fb070538393b49\\transformed\\window-1.5.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1a20502a5ccd2ac3032cdf25c322dfb4\\transformed\\graphics-path-1.0.1-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\6e37c628ac7be28ac3ae610e52b2d3f8\\transformed\\core-1.18.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\androidx.lifecycle\\lifecycle-common-jvm\\2.11.0\\2c4f7d92f1fd723121d394c93455f50158403ad9\\lifecycle-common-jvm-2.11.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\637f01e960eaf7a19ba0b01f4cb4aa0b\\transformed\\lifecycle-runtime-compose-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\5c8172c69e0532d1487ee4e390473292\\transformed\\ui-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\3e1cc3a735776b659e4f6fa51badb52a\\transformed\\ui-tooling-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\23396e6be4c4114b9da5ccb67e20f405\\transformed\\material3-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\androidx.datastore\\datastore-core-okio-jvm\\1.1.1\\cba5887aaa9316d650b3ebc667243ed3a05f4407\\datastore-core-okio-jvm-1.1.1.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\ccca421c3d62a791ab916606d4a41503\\transformed\\datastore-core-release-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\androidx.datastore\\datastore-preferences-core-jvm\\1.1.1\\e562d4a944240c0e67317f0b862da24aca3aabc\\datastore-preferences-core-jvm-1.1.1.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\dc4826bca65553ed8f1110d44e29de86\\transformed\\datastore-release-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\a5c1b297a93b3e001d99e567633fffe2\\transformed\\datastore-preferences-release-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\bdf072dd968246f4b0fd731f9a6241ce\\transformed\\annotation-experimental-1.4.1-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-coroutines-core-jvm\\1.9.0\\9beade4c1c1569e4f36cbd2c37e02e3e41502601\\kotlinx-coroutines-core-jvm-1.9.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-coroutines-android\\1.9.0\\6cf3b8df5a2ce8c6b0dffe55657a827c405ee2fe\\kotlinx-coroutines-android-1.9.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\com.squareup.retrofit2\\converter-gson\\2.11.0\\9d1fe9d1662de0548e08e293041140a8e4026f81\\converter-gson-2.11.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\com.squareup.retrofit2\\retrofit\\2.11.0\\6ca8c6caf842271f3232e075519fe04081ef7069\\retrofit-2.11.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\com.squareup.okhttp3\\logging-interceptor\\4.12.0\\e922c1f14d365c0f2bed140cc0825e18462c2778\\logging-interceptor-4.12.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\com.squareup.okhttp3\\okhttp\\4.12.0\\2f4525d4a200e97e1b87449c2cd9bd2e25b7e8cd\\okhttp-4.12.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\com.squareup.okio\\okio-jvm\\3.6.0\\5600569133b7bdefe1daf9ec7f4abeb6d13e1786\\okio-jvm-3.6.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.7.3\\1f226780b845ff9206474c05159245d861556249\\kotlinx-serialization-core-jvm-1.7.3.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\fbf3fdda1f6ceca93d300722cccff9ef\\transformed\\sqlite-framework-release-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\50d72861b5c83a6fe01317b25196bd01\\transformed\\sqlite-release-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\adec633650b9f8978f250b5506d52e7d\\transformed\\core-runtime-2.2.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\androidx.arch.core\\core-common\\2.2.0\\5e1b8b81dfd5f52c56a8d53b18ca759c19a301f3\\core-common-2.2.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\dd7dca24fb9d6fad55d9e9c0dd321263\\transformed\\profileinstaller-1.4.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\6b575ee9ab9a6f6e934c7635baaaa3d1\\transformed\\versionedparcelable-1.1.1-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\androidx.collection\\collection-ktx\\1.5.0\\27c78a926a16a1bf792b2285cf2834e8caae4a07\\collection-ktx-1.5.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\androidx.collection\\collection-jvm\\1.5.0\\7ba2c69414d46ebc2dd76598bdd0a75c54281a57\\collection-jvm-1.5.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\androidx.concurrent\\concurrent-futures\\1.1.0\\50b7fb98350d5f42a4e49704b03278542293ba48\\concurrent-futures-1.1.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\39c88a22b8a298e382523113c4f4bfb2\\transformed\\startup-runtime-1.1.1-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\6c7500a7434b0fb7d95da4252e5e967f\\transformed\\tracing-1.2.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\43b6e4fe6f670f662c033f001fa1478b\\transformed\\interpolator-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\996a3693e01ea6103a7d384382d96e92\\transformed\\documentfile-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\f250f6c78775e0e321b8544c29400668\\transformed\\localbroadcastmanager-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\4305cb2c32a2df604dfde03f9aeace41\\transformed\\print-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\androidx.annotation\\annotation-jvm\\1.9.1\\b17951747e38bf3986a24431b9ba0d039958aa5f\\annotation-jvm-1.9.1.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\77df517326e2dcc5eb66e768cd362ca8\\transformed\\core-viewtree-1.0.0-runtime.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib-jdk8\\1.9.10\\c7510d64a83411a649c76f2778304ddf71d7437b\\kotlin-stdlib-jdk8-1.9.10.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib-jdk7\\1.9.10\\bc5bfc2690338defd5195b05c57562f2194eeb10\\kotlin-stdlib-jdk7-1.9.10.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-parcelize-runtime\\1.9.22\\de4a21d6560cadd035c69ba3af3ad1afecc95299\\kotlin-parcelize-runtime-1.9.22.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-android-extensions-runtime\\1.9.22\\ee3bc0c3b55cb516ac92d6a093e1b939166b86a2\\kotlin-android-extensions-runtime-1.9.22.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib\\2.2.10\\30de6faa127a4a012db8e71bf1b9c0a99b1402b2\\kotlin-stdlib-2.2.10.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.hamcrest\\hamcrest-core\\1.3\\42a25dc3219429f0e5d060061f71acb49bf010a0\\hamcrest-core-1.3.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains\\annotations\\23.0.0\\8cc20c07506ec18e0834947b84a864bfc094484e\\annotations-23.0.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\com.google.code.gson\\gson\\2.10.1\\b3add478d4382b78ea20b1671390a858002feb6c\\gson-2.10.1.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\org.jspecify\\jspecify\\1.0.0\\7425a601c1c7ec76645a78d22b8c6a627edee507\\jspecify-1.0.0.jar;C:\\Users\\SSDD\\.gradle\\caches\\modules-2\\files-2.1\\com.google.guava\\listenablefuture\\1.0\\c949a840a6acbc5268d088e47b04177bf90b3cad\\listenablefuture-1.0.jar;C:\\Users\\SSDD\\Downloads\\InduztekTrabajo\\app\\build\\intermediates\\java_res\\debug\\processDebugJavaRes\\out;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\a5c53294f430827bc4909bf44cdd4bb6\\transformed\\room-runtime-release\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\faa1a33ff94f1f84e3e489a058215f4f\\transformed\\room-ktx-2.7.2\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\dad2aac31d6db0148472d30c22c38240\\transformed\\play-services-location-21.3.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\3454aefbc60c325a17c36e66a048e7ee\\transformed\\navigation-runtime\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\18ed1314dd7121238ddbabf696236f2d\\transformed\\navigation-common\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\29e23806a4a2055503127915292d803d\\transformed\\navigation-compose\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\453e877b7f983960df9ce1df488844a8\\transformed\\play-services-base-18.5.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\0d91e6625edbee5c3ce19ced90e12efb\\transformed\\play-services-tasks-18.2.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\4f78d6b12108530f8175585ba339e3a6\\transformed\\play-services-basement-18.4.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\4d7680d1c37fd49fe896e0a97d1c879a\\transformed\\fragment-1.1.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\14ed943135353cde675a93c40eec1c57\\transformed\\activity-ktx-1.13.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\63c80d6566bffe79e959ecb73eda2e32\\transformed\\material-ripple\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\9894a0c29485616d668b1a8aca8c03e7\\transformed\\foundation\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\2435eacd2923eb9d7bc744436098aa2f\\transformed\\foundation-layout\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\acc053c01372c121a7580a8cf4377917\\transformed\\animation-core\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\fbefe92e0b606fae1f6a695dc8f071a3\\transformed\\animation\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\2967e7e108e3d1fae2e1b6b44583bba2\\transformed\\ui-tooling-data\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\2ddb0b87b9a1c095d715967e18f69b9c\\transformed\\ui-tooling-preview\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\7e67e9d74f56a2b9dc31e610babdd97e\\transformed\\ui-util\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\3be93c1ad09723af0236b98f9ac92a92\\transformed\\ui-unit\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\f6baf03cbc5579729035ade34417d776\\transformed\\ui-text\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\849ca8c075ea7d97f0febc2348093cf8\\transformed\\ui-graphics\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\4566da663caef7d82efded3394930219\\transformed\\ui-geometry\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\50e941d0484ea7d9ea378f02e0775cf9\\transformed\\ui-test-manifest-1.11.2\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\d92168ce33ed2d0111f74d6025d6cc57\\transformed\\activity-1.13.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\677a7328d9b284c4c8eb6223555d1358\\transformed\\activity-compose-1.13.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1c030e4d98aa25692039aee9d78b438b\\transformed\\navigationevent\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1552afe469a3b64767706201c6f347b0\\transformed\\navigationevent-compose\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\f4d4431125c2f62fb0e60f0487adc18c\\transformed\\material-icons-extended-release\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\dce59d8a3420256758340787d5494aa2\\transformed\\material-icons-core-release\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\8682e80a2510b71ca4560a854ab05237\\transformed\\transition-1.6.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\a9e455317c94f62b7fe119e913732cf4\\transformed\\dynamicanimation-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\64637bf926333205ccc1acd4c5dcf22b\\transformed\\legacy-support-core-utils-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\5c05bc49fa652bcf752f4c1cecbb17a7\\transformed\\loader-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\f61a9f086d457b142594de3727e037ca\\transformed\\emoji2-1.4.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\f61a9f086d457b142594de3727e037ca\\transformed\\emoji2-1.4.0\\jars\\libs\\repackaged.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\c9b1f299e12f28b4eafc5bf5b2d5b619\\transformed\\lifecycle-process-2.11.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\a76149537e479bf4a827a21dbf8768ca\\transformed\\lifecycle-viewmodel-compose\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\650bfa2a2d343d862559a85565f2d3d6\\transformed\\lifecycle-runtime-ktx\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\b2596cebd6d0d8b73e03e5c6ff80e57b\\transformed\\lifecycle-viewmodel-ktx-2.11.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\dc9ea88b344346d5c986b1880c567fab\\transformed\\lifecycle-livedata-core-ktx-2.11.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\dae208a947c5e5f37f0b9e2047bd81a9\\transformed\\lifecycle-livedata-core-2.11.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\f67b73eb5edf18f6007d7ced16867035\\transformed\\lifecycle-livedata-2.11.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\ecdeefb76f8f2265e54ca2d16cacc721\\transformed\\lifecycle-viewmodel-2.11.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1c1877cf6fe8c9ba83568df38ec6e02b\\transformed\\lifecycle-viewmodel\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\7897fd22a0d998c454ae36b72775a16f\\transformed\\lifecycle-runtime\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\a456e297cd6523546d5eee2901197a9a\\transformed\\lifecycle-viewmodel-savedstate\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\20075dd18538b9a96a46a2583f820af9\\transformed\\runtime-retain\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\c6b46c0d79d3a7d9cce46575d986244e\\transformed\\runtime-annotation\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\8b037f00a6714b0ea67316bd8fe0e857\\transformed\\runtime\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\e6d88ef28a4484dc95a43fefd0753bff\\transformed\\runtime-saveable\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\9b91c4248f0e6369156e211db00bb48e\\transformed\\savedstate-compose\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1e77cc02b6f7ef78ae632d9a5302283b\\transformed\\savedstate-ktx-1.5.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\77027ffc085cdcc38bc951c8e1c6c882\\transformed\\savedstate\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\09bb6a7aea7b21f8f14945d37897b5ba\\transformed\\customview-poolingcontainer-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\52c2daf0ea2c0662db58acefb7715829\\transformed\\core-ktx-1.18.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\cb55ad303e632a7f0d0e034f41a8965d\\transformed\\viewpager-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\bd956dd0868bca8555be3aa91c79df84\\transformed\\customview-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\08e0a873d008d1d25b02010c7f80a168\\transformed\\autofill-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1eacfcd6f4bfbbb48585cc94985da3cc\\transformed\\window-core\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\935a79e895e5726b9f7814c4b9d55287\\transformed\\window-1.5.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\dd5540c0d621dbe78200c7dcb57e6ebf\\transformed\\graphics-path-1.0.1\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\596276489dce37e38711e54027558d25\\transformed\\core-1.18.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\fa4a4be8d5f9cc76bac0648012e43793\\transformed\\lifecycle-runtime-compose\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\4f1a9f8462ce1ceb57deb6939a941158\\transformed\\ui\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\0546aae3f0ce0a8d298c4118ca3f7f54\\transformed\\ui-tooling\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\83db93b1f570046cf3dbd1b0f7d3ca78\\transformed\\material3\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\364b9dc491b66410e7feea26ae4fdd0d\\transformed\\datastore-core-release\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\044643b3a2a46e589fe85555121477ab\\transformed\\datastore-release\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\d672805e2fcdb1b80f4319a4eb5d9520\\transformed\\datastore-preferences-release\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\40c0fb62344a81fea38d3eadca52d53f\\transformed\\annotation-experimental-1.4.1\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\625275d20638eca8330f6f5bb9972b88\\transformed\\sqlite-framework-release\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\6dd17ce5ea80953d56aef7140ddfebbd\\transformed\\sqlite-release\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\1287b7f8632f8df4cd19886862e2961f\\transformed\\core-runtime-2.2.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\b694056d1f80055e19b50e8ef9f36118\\transformed\\profileinstaller-1.4.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\fc142f2b99d6a4ce92348be973d812a4\\transformed\\versionedparcelable-1.1.1\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\7e40f92766b7497d73b486c042be46f2\\transformed\\startup-runtime-1.1.1\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\7d047fe466f5a55c3901c55e30246d0d\\transformed\\tracing-1.2.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\64c9e727cf95baca7eaf3e88326f4f0d\\transformed\\interpolator-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\e893335523338493712bf2d526c28521\\transformed\\documentfile-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\fc6273159f4a1cc67b086286ba660f13\\transformed\\localbroadcastmanager-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\79cccbef02702b95a170295c609a558f\\transformed\\print-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\c822092454c7575fe59afd08dfa54740\\transformed\\core-viewtree-1.0.0\\jars\\classes.jar;C:\\Users\\SSDD\\Downloads\\InduztekTrabajo\\app\\build\\intermediates\\compile_and_runtime_r_class_jar\\debug\\processDebugResources\\R.jar;C:\\Users\\SSDD\\.gradle\\caches\\9.6.0\\transforms\\4c7a76e4c91bbcebcd7a2c4b46228cf2\\transformed\\android.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 10                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+   size_t InitialHeapSize                          = 264241152                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MarkStackSizeMax                         = 536870912                                 {product} {ergonomic}
+   size_t MaxHeapSize                              = 536870912                                 {product} {command line}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5898240                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122945536                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122945536                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251789312                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 536870912                              {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+<release file has not been read>
+Environment Variables:
+PATH=C:\app\SSDD\product\21c\dbhomeXE\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files\dotnet\;C:\Program Files\MATLAB\R2025b\runtime\win64;C:\Program Files\MATLAB\R2025b\bin;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\Tools\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files (x86)\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Azure Data Studio\bin;C:\Users\SSDD\AppData\Local\Microsoft\WindowsApps;C:\Users\SSDD\AppData\Local\GitHubDesktop\bin;C:\Program Files\Azure Data Studio\bin
+USERNAME=SSDD
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 151 Stepping 5, GenuineIntel
+TMP=C:\Users\SSDD\AppData\Local\Temp
+TEMP=C:\Users\SSDD\AppData\Local\Temp
+
+
+
+
+Compilation memory statistics disabled.
+
+Periodic native trim disabled
+
+JNI global refs:
+JNI global refs: 0, weak refs: 0
+
+JNI global refs memory usage: 0, weak refs: 0
+
+Process memory usage:
+Resident Set Size: 16484K (0% of 16458488K total physical memory with 2322292K free physical memory)
+
+OOME stack traces (most recent first):
+Classloader memory used:
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.8115)
+OS uptime: 0 days 1:34 hours
+Hyper-V role detected
+
+CPU: total 12 (initial active 12) (6 cores per cpu, 2 threads per core) family 6 model 151 stepping 5 microcode 0x3e, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, serialize, rdtscp, rdpid, fsrm, gfni, f16c, cet_ibt, cet_ss
+Processor Information for the first 12 processors :
+  Max Mhz: 3000, Current Mhz: 3000, Mhz Limit: 3000
+
+Memory: 4k page, system-wide physical 16072M (2267M free)
+TotalPageFile size 16072M (AvailPageFile size 219M)
+current process WorkingSet (physical memory assigned to process): 16M, peak: 16M
+current process commit charge ("private bytes"): 67M, peak: 319M
+
+vm_info: OpenJDK 64-Bit Server VM (25.0.4.1+-16960414-b635.79) for windows-amd64 JRE (25.0.4.1+-16960414-b635.79), built on 2026-11-17T23:32:45Z with MS VC++ 16.10 / 16.11 (VS2019)
+
+END.

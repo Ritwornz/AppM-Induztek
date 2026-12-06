@@ -109,8 +109,6 @@ fun InicioScreen(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     var mostrarBandejaNotificaciones by remember { mutableStateOf(false) }
-    var mostrarDialogoIp by remember { mutableStateOf(false) }
-    var ipTexto by remember { mutableStateOf(InduztekBackendClient.obtenerIp(context)) }
 
     val empresaUsuario = if (nombreUsuario.contains("(") && nombreUsuario.contains(")")) {
         nombreUsuario.substringAfter("(").substringBefore(")").trim()
@@ -279,15 +277,6 @@ fun InicioScreen(
                         containerColor = MaterialTheme.colorScheme.background
                     ),
                     actions = {
-                        IconButton(onClick = {
-                            ipTexto = InduztekBackendClient.obtenerIp(context)
-                            mostrarDialogoIp = true
-                        }) {
-                            Icon(
-                                imageVector = Icons.Default.Settings,
-                                contentDescription = "Configurar IP del Servidor"
-                            )
-                        }
 
                         IconButton(onClick = onSincronizarBackend) {
                             Icon(
@@ -483,52 +472,11 @@ fun InicioScreen(
         DialogoNuevoProtocolo(estado.equipos, onEquipoElegido, onCerrarDialogo)
     }
 
-    if (mostrarDialogoIp) {
-        AlertDialog(
-            onDismissRequest = { mostrarDialogoIp = false },
-            title = { Text("Configuración de Servidor Backend") },
-            text = {
-                Column {
-                    Text(
-                        text = "Ingresa la IP del computador donde está corriendo Docker (puerto 8081):",
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    OutlinedTextField(
-                        value = ipTexto,
-                        onValueChange = { ipTexto = it },
-                        label = { Text("Dirección IP o Host") },
-                        placeholder = { Text("ej: 192.168.1.89 o localhost") },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        InduztekBackendClient.actualizarIp(context, ipTexto)
-                        Toast.makeText(
-                            context,
-                            "Servidor configurado en: ${InduztekBackendClient.obtenerIp(context)}:8081",
-                            Toast.LENGTH_LONG
-                        ).show()
-                        mostrarDialogoIp = false
-                    }
-                ) {
-                    Text("Guardar")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { mostrarDialogoIp = false }) {
-                    Text("Cancelar")
-                }
-            }
-        )
-    }
-
 
 }
+
+
+
 
 @Composable
 fun DialogoNuevoProtocolo(
